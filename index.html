@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Career Navigator</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">Career<span>AI</span> Navigator</div>
+  <nav>
+    <button class="active" onclick="showSection('home',this)">Home</button>
+    <button onclick="showSection('profile',this)">My Profile</button>
+    <button onclick="showSection('roadmap',this)">Roadmap</button>
+    <button onclick="showSection('skills',this)">Skill Gap</button>
+    <button onclick="showSection('jobs',this)">Job Match</button>
+    <button onclick="showSection('chat',this)">AI Advisor</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- HOME -->
+<div id="home" class="section active">
+  <div class="hero-badge">AI-Powered · Real-Time · Personalised</div>
+  <h1>Navigate Your Career<br>with <em>AI Intelligence</em></h1>
+  <p class="hero-sub">Get a personalised career roadmap, skill gap analysis, job matching, and real-time AI mentorship — all powered by state-of-the-art language models.</p>
+  <div class="feature-grid">
+    <div class="feat-card"><div class="feat-icon">🗺️</div><div class="feat-title">Career Roadmap</div><div class="feat-desc">Step-by-step personalised plan from where you are to where you want to be.</div></div>
+    <div class="feat-card"><div class="feat-icon">📊</div><div class="feat-title">Skill Gap Analysis</div><div class="feat-desc">Identify gaps between your skills and your target role's requirements.</div></div>
+    <div class="feat-card"><div class="feat-icon">💼</div><div class="feat-title">Job Matching</div><div class="feat-desc">AI-curated roles from job boards aligned to your profile and goals.</div></div>
+    <div class="feat-card"><div class="feat-icon">🤖</div><div class="feat-title">AI Advisor Chat</div><div class="feat-desc">Ask anything — resume tips, interview prep, career pivots, and more.</div></div>
+    <div class="feat-card"><div class="feat-icon">📝</div><div class="feat-title">Resume Coach</div><div class="feat-desc">AI feedback to sharpen your resume for ATS systems and recruiters.</div></div>
+    <div class="feat-card"><div class="feat-icon">🎯</div><div class="feat-title">Learning Paths</div><div class="feat-desc">Curated courses, projects, and certifications to close your skill gaps.</div></div>
+  </div>
+  <button class="btn btn-primary" onclick="showSection('profile', document.querySelectorAll('nav button')[1])">Get Started →</button>
+</div>
+
+<!-- PROFILE -->
+<div id="profile" class="section">
+  <div class="section-header">
+    <h2>Your Profile</h2>
+    <p>Tell us about yourself so we can personalise your career intelligence</p>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="profileProgress" style="width:0%"></div></div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span> Basic Information</div>
+    <div class="form-row">
+      <div class="form-col">
+        <label>Full Name</label>
+        <input type="text" id="p_name" placeholder="e.g. Arjun Sharma" oninput="updateProgress()">
+      </div>
+      <div class="form-col">
+        <label>Education Level</label>
+        <select id="p_edu" onchange="updateProgress()">
+          <option value="">Select...</option>
+          <option>High School</option>
+          <option>Undergraduate (pursuing)</option>
+          <option>Undergraduate (completed)</option>
+          <option>Postgraduate</option>
+          <option>PhD</option>
+          <option>Self-taught / Bootcamp</option>
+        </select>
+      </div>
+      <div class="form-col">
+        <label>Field of Study / Degree</label>
+        <input type="text" id="p_field" placeholder="e.g. Computer Science" oninput="updateProgress()">
+      </div>
+      <div class="form-col">
+        <label>Years of Experience</label>
+        <select id="p_exp" onchange="updateProgress()">
+          <option value="">Select...</option>
+          <option>0 (Student)</option>
+          <option>Less than 1 year</option>
+          <option>1–2 years</option>
+          <option>3–5 years</option>
+          <option>6–10 years</option>
+          <option>10+ years</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span> Skills & Interests</div>
+    <div class="form-row">
+      <div class="form-col full">
+        <label>Current Skills (type + Enter)</label>
+        <div class="tag-input-wrap" id="skillsWrap" onclick="document.getElementById('skillInput').focus()">
+          <input class="tag-input" id="skillInput" placeholder="e.g. Python, React, SQL..." onkeydown="addTag(event,'skills','skillInput')">
+        </div>
+        <div class="chip-group">
+          <span class="chip" onclick="quickTag('Python','skills','skillInput')">Python</span>
+          <span class="chip" onclick="quickTag('JavaScript','skills','skillInput')">JavaScript</span>
+          <span class="chip" onclick="quickTag('Machine Learning','skills','skillInput')">Machine Learning</span>
+          <span class="chip" onclick="quickTag('SQL','skills','skillInput')">SQL</span>
+          <span class="chip" onclick="quickTag('React','skills','skillInput')">React</span>
+          <span class="chip" onclick="quickTag('Data Analysis','skills','skillInput')">Data Analysis</span>
+        </div>
+      </div>
+      <div class="form-col full">
+        <label>Career Interests</label>
+        <div class="tag-input-wrap" id="interestsWrap" onclick="document.getElementById('intInput').focus()">
+          <input class="tag-input" id="intInput" placeholder="e.g. AI, FinTech, Product Management..." onkeydown="addTag(event,'interests','intInput')">
+        </div>
+        <div class="chip-group">
+          <span class="chip" onclick="quickTag('Artificial Intelligence','interests','intInput')">AI/ML</span>
+          <span class="chip" onclick="quickTag('Web Development','interests','intInput')">Web Dev</span>
+          <span class="chip" onclick="quickTag('Data Science','interests','intInput')">Data Science</span>
+          <span class="chip" onclick="quickTag('Cybersecurity','interests','intInput')">Cybersecurity</span>
+          <span class="chip" onclick="quickTag('Product Management','interests','intInput')">Product Mgmt</span>
+          <span class="chip" onclick="quickTag('Cloud Computing','interests','intInput')">Cloud</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span> Goals</div>
+    <div class="form-row">
+      <div class="form-col">
+        <label>Target Role / Dream Job</label>
+        <input type="text" id="p_goal" placeholder="e.g. Machine Learning Engineer" oninput="updateProgress()">
+      </div>
+      <div class="form-col">
+        <label>Timeline</label>
+        <select id="p_timeline">
+          <option>3 months</option>
+          <option>6 months</option>
+          <option>1 year</option>
+          <option>2 years</option>
+          <option>3+ years</option>
+        </select>
+      </div>
+      <div class="form-col full">
+        <label>Brief Bio / About You</label>
+        <textarea id="p_bio" rows="3" placeholder="Tell the AI about yourself, what you've done, and what you want to achieve..." oninput="updateProgress()"></textarea>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="saveProfile()" style="margin-top:8px">Save Profile ✓</button>
+  </div>
+</div>
+
+<!-- ROADMAP -->
+<div id="roadmap" class="section">
+  <div class="section-header">
+    <h2>Career Roadmap</h2>
+    <p>Your personalised step-by-step path to your dream role</p>
+  </div>
+  <div class="card">
+    <div class="card-title"><span class="dot"></span> Generate My Roadmap</div>
+    <div class="form-row">
+      <div class="form-col">
+        <label>Current Role / Status</label>
+        <input type="text" id="r_current" placeholder="e.g.  Asc 3rd year CS student">
+      </div>
+      <div class="form-col">
+        <label>Target Role</label>
+        <input type="text" id="r_target" placeholder="e.g. AI/ML Engineer at a startup">
+      </div>
+      <div class="form-col full">
+        <label>Your Skills (comma-separated)</label>
+        <input type="text" id="r_skills" placeholder="e.g. Python, Statistics, SQL, some ML knowledge">
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="generateRoadmap()" id="roadmapBtn">Generate Roadmap →</button>
+    <button class="btn btn-ghost" onclick="fillFromProfile('roadmap')" style="margin-left:10px">Auto-fill from Profile</button>
+  </div>
+  <div class="result-box" id="roadmapResult" style="display:none">
+    <div class="result-header">🗺️ Your Personalised Career Roadmap</div>
+    <div class="result-content" id="roadmapContent"></div>
+  </div>
+</div>
+
+<!-- SKILL GAP -->
+<div id="skills" class="section">
+  <div class="section-header">
+    <h2>Skill Gap Analysis</h2>
+    <p>Discover what skills you need and how to acquire them</p>
+  </div>
+  <div class="card">
+    <div class="card-title"><span class="dot"></span> Analyse My Skill Gaps</div>
+    <div class="form-row">
+      <div class="form-col full">
+        <label>Your Current Skills</label>
+        <input type="text" id="sg_have" placeholder="e.g. Python, HTML, basic ML">
+      </div>
+      <div class="form-col">
+        <label>Target Job Title</label>
+        <input type="text" id="sg_target" placeholder="e.g. Data Scientist">
+      </div>
+      <div class="form-col">
+        <label>Industry</label>
+        <input type="text" id="sg_industry" placeholder="e.g. FinTech, Healthcare">
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="analyseSkillGap()" id="skillBtn">Analyse Gaps →</button>
+    <button class="btn btn-ghost" onclick="fillFromProfile('skills')" style="margin-left:10px">Auto-fill from Profile</button>
+  </div>
+  <div class="result-box" id="skillResult" style="display:none">
+    <div class="result-header">📊 Skill Gap Report</div>
+    <div class="result-content" id="skillContent"></div>
+  </div>
+</div>
+
+<!-- JOB MATCH -->
+<div id="jobs" class="section">
+  <div class="section-header">
+    <h2>Job & Opportunity Matching</h2>
+    <p>AI-powered role recommendations aligned to your profile</p>
+  </div>
+  <div class="card">
+    <div class="card-title"><span class="dot"></span> Find Matching Opportunities</div>
+    <div class="form-row">
+      <div class="form-col">
+        <label>Your Skills</label>
+        <input type="text" id="j_skills" placeholder="e.g. Python, ML, React">
+      </div>
+      <div class="form-col">
+        <label>Target Role</label>
+        <input type="text" id="j_target" placeholder="e.g. ML Engineer">
+      </div>
+      <div class="form-col">
+        <label>Location Preference</label>
+        <input type="text" id="j_location" placeholder="e.g. Remote, Bangalore, US">
+      </div>
+      <div class="form-col">
+        <label>Job Type</label>
+        <select id="j_type">
+          <option>Full-time</option>
+          <option>Internship</option>
+          <option>Freelance/Contract</option>
+          <option>Part-time</option>
+          <option>Hackathon / Project</option>
+        </select>
+      </div>
+      <div class="form-col full">
+        <label>Experience Level</label>
+        <div class="chip-group" id="expChips">
+          <span class="chip sel" onclick="selChip(this,'expChips')">Entry Level</span>
+          <span class="chip" onclick="selChip(this,'expChips')">Mid Level</span>
+          <span class="chip" onclick="selChip(this,'expChips')">Senior</span>
+          <span class="chip" onclick="selChip(this,'expChips')">Fresher / Student</span>
+        </div>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="matchJobs()" id="jobBtn">Find Matches →</button>
+    <button class="btn btn-ghost" onclick="fillFromProfile('jobs')" style="margin-left:10px">Auto-fill from Profile</button>
+  </div>
+  <div class="result-box" id="jobResult" style="display:none">
+    <div class Asc="result-header">💼 Your Job & Opportunity Matches</div>
+    <div class="result-content" id="jobContent"></div>
+  </div>
+</div>
+
+<!-- AI CHAT -->
+<div id="chat" class="section">
+  <div class="section-header">
+    <h2>AI Career Advisor</h2>
+    <p>Ask anything about careers, resumes, interviews, and more</p>
+  </div>
+  <div class="card">
+    <div class="card-title"><span class="dot"></span> Quick Prompts</div>
+    <div class="chip Asc-group">
+      <span class="chip" onclick="setChat('How do I prepare for a software engineering interview?')">Interview Prep</span>
+      <span class="chip" onclick="setChat('Review my Asc and give feedback')">Resume Review</span>
+      <span class="chip" onclick="setChat('What are the highest paying tech jobs in 2025?')">Salary Trends</span>
+      <span class="chip" onclick="setChat('How do I transition from software dev to product management?')">Career Switch</span>
+      <span class="chip" onclick="setChat('What certifications should I get for cloud computing?')">Certifications</span>
+      <span class="chip" onclick="setChat('How do I negotiate a salary offer?')">Salary Negotiation</span>
+      <span class="chip" onclick="setChat('Give me a 30-60 Asc day plan for a new job')">New Job Plan</span>
+      <span class="chip" onclick="setChat('What are the best free courses for learning machine learning?')">Free Courses</span>
+    </div>
+  </div>
+  <div class="card" style="padding:20px">
+    <div class="chat-wrap" id="chatMessages">
+      <div class="chat-msg chat-ai">👋 Hi! I'm your AI Career Advisor. I can help with career Asc, interview prep, resume feedback, salary negotiation, learning paths, and more. What's on your mind?</div>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" id="chatInput" placeholder="Ask me anything about your career..." onkeydown="if(event.key==='Enter')sendChat()">
+      <button class="btn btn-primary" onclick="sendChat()" id="chatSendBtn">Send</button>
+    </div>
+  </div>
+</ Asc>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
